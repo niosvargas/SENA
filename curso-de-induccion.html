@@ -506,8 +506,11 @@ kbd{font:600 12px/1 "Work Sans",sans-serif;background:#eef1f7;border:1px solid #
 .w-result p{font-size:clamp(16px,1.6vmin + 7px,24px);line-height:1.4;color:#3c4862}
 .w-result .q{font-weight:600;color:var(--navy)}
 .w-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.w-chips span{font-size:13px;font-weight:600;padding:6px 10px;border-radius:999px;background:#eef1f7;color:#6a7690}
-.w-chips span.done{background:var(--navy);color:var(--yellow)}
+.w-chips button{font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;background:#eef1f7;color:#4a5670;border:2px solid transparent;transition:all .2s}
+.w-chips button:hover{border-color:var(--ac);color:var(--navy)}
+.w-chips button.done{background:var(--navy);color:var(--yellow)}
+.w-chips button.sel{background:var(--ac);color:var(--af);border-color:var(--navy)}
+.w-hint{display:block;margin-top:16px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#6a7690;font-weight:600}
 @media (max-width:900px){.wheel-wrap{grid-template-columns:1fr;justify-items:center}.wheel-box{height:auto;width:min(80vw,420px)}}
 
 /* ============ SECCIÓN 5 · LÍNEA DEL TIEMPO ============ */
@@ -666,15 +669,15 @@ mark{background:linear-gradient(transparent 55%,rgba(250,212,8,.55) 55%);color:v
 .card{border-bottom:5px solid var(--mcb,transparent)}
 
 /* ============ SECCIÓN 0 · RECURSOS DEL INSTRUCTOR ============ */
-.rgrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.rgrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .rcard{position:relative;display:flex;flex-direction:column;gap:10px;background:#fff;color:var(--navy);border-radius:20px;padding:22px 20px 20px;border-top:8px solid var(--c);
   box-shadow:0 22px 46px -24px rgba(0,0,0,.7);animation:pop .5s var(--ease) backwards;animation-delay:calc(var(--i)*.08s);min-height:0;overflow:auto}
 .rcard .rn{position:absolute;top:16px;right:18px;font-size:44px;font-weight:800;line-height:1;color:#eef1f7}
 .rcard .ri{width:58px;height:58px;border-radius:16px;background:var(--c);color:var(--fc);display:grid;place-items:center;flex:none}
 .rcard h3{font-size:clamp(17px,1.5vmin + 8px,23px);font-weight:800;line-height:1.15;margin-top:4px}
 .rcard p{font-size:clamp(13.5px,.9vmin + 7px,16px);line-height:1.45;color:#4a5670}
-.rbtns{display:flex;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
-.rb{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;color:var(--navy);border:1.5px solid #d5dbe8;transition:all .2s}
+.rbtns{display:flex;gap:6px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.rb{display:inline-flex;align-items:center;gap:6px;padding:9px 12px;border-radius:999px;font-weight:600;font-size:13.5px;text-decoration:none;color:var(--navy);border:1.5px solid #d5dbe8;transition:all .2s}
 .rb:hover{border-color:var(--navy);background:#eef1f7}
 .rb.main{background:var(--navy);color:#fff;border-color:var(--navy)}
 .rb.main:hover{background:var(--blue);border-color:var(--blue)}
@@ -985,7 +988,7 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
         <div><span class="eyebrow">Sección 0 · Para el instructor</span><h2>Recursos del instructor</h2></div>
         <button class="back-menu" data-go="menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Menú</button>
       </div>
-      <p class="q-intro">Documentos de planeación y evaluación de la inducción. Revísalos antes de iniciar la sesión con el grupo.</p>
+      <p class="q-intro">Documentos de planeación y evaluación de la inducción, y la versión del curso en PDF. Revísalos antes de iniciar la sesión con el grupo.</p>
       <div class="rgrid">
         <div class="rcard" style="--c:#FAD408;--fc:#012555;--i:0">
           <span class="rn">1</span>
@@ -1027,11 +1030,20 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
             <a class="rb" href="https://drive.google.com/uc?export=download&amp;id=12nO-QM3k6k8eTy4fTQR_fjzO0gtK-vRV" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Descargar</a>
           </div>
         </div>
+        <div class="rcard" style="--c:#22c55e;--fc:#012555;--i:4">
+          <span class="rn">5</span>
+          <span class="ri"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h1.5a1.5 1.5 0 0 1 0 3H8v-5M14 13v4M14 13h2M14 15h1.5"/></svg></span>
+          <h3>Curso en PDF</h3>
+          <p>Versión compilada del curso, con respuestas, guion del instructor y códigos QR.</p>
+          <div class="rbtns">
+            <a class="rb main" href="https://drive.google.com/file/d/1ysmpdCIYoj9sCaha64KsId7hdeMnjAA8/view?usp=sharing" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Abrir</a>
+            <a class="rb" href="https://drive.google.com/uc?export=download&amp;id=1ysmpdCIYoj9sCaha64KsId7hdeMnjAA8" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Descargar</a>
+          </div>
+        </div>
       </div>
       <div class="r-foot">
         <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;width:100%"><p class="rnote"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>Los documentos están en Google Drive y requieren internet. Si la sesión será sin conexión, descárgalos con anticipación.</p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn-ghost" href="https://drive.google.com/file/d/1ysmpdCIYoj9sCaha64KsId7hdeMnjAA8/view?usp=sharing" target="_blank" rel="noopener" style="text-decoration:none;padding:12px 18px;color:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h1.5a1.5 1.5 0 0 1 0 3H8v-5M14 13v4M14 13h2M14 15h1.5"/></svg>Versión PDF del curso</a>
-        <button class="btn-start sm" data-go="sec-0">Iniciar con la sección 1<span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></button></div></div>
+        <button class="btn-start sm" data-go="sec-0">Iniciar con la sección 1<span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></button></div>
       </div>
     </div>
     <div class="flag-strip"><i></i><i></i><i></i></div>
@@ -1669,8 +1681,8 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
         </div>
         <div class="w-result" id="wResult">
           <span class="eyebrow">¿Cómo funciona?</span>
-          <h3>Un aprendiz gira la ruleta</h3>
-          <p>Según el área donde caiga, el grupo responde la pregunta. Así descubrimos qué parte del bienestar le interesa a cada uno.</p>
+          <h3>Gira la ruleta o elige un área</h3>
+          <p>Según el área donde caiga, el grupo responde la pregunta. También puedes <b>elegir un área directamente</b>: tócala en la ruleta o en la lista.</p>
           <div class="w-chips" id="wChips"></div>
         </div>
       </div>
@@ -2481,26 +2493,34 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
     return `<path d="M0 0L${x0} ${y0}A102 102 0 0 1 ${x1} ${y1}Z" fill="${a.c}" stroke="#fff" stroke-width="1.2"/>
       <g transform="rotate(${mid}) translate(0 -64) rotate(90)"><text fill="${a.fg}" text-anchor="middle">${lines.map((l,k)=>`<tspan x="0" dy="${k?9.5:(lines.length>1?-3:3)}">${l}</tspan>`).join('')}</text></g>`}).join('')+
     `<circle r="102" fill="none" stroke="#012555" stroke-width="3"/>`;
-  $('#wChips').innerHTML=AREAS.map(a=>`<span>${a.n}</span>`).join('');
-  let rot=0, spinning=false;
-  $('#spin').onclick=()=>{
-    if(spinning) return; spinning=true; $('#spin').disabled=true;
-    const idx=Math.floor(Math.random()*NA), jitter=(Math.random()-.5)*SEG*.6;
-    const target=360-(idx*SEG+SEG/2)+jitter;
-    rot += 360*5 + ((target - rot%360)+360)%360;
-    wheel.style.transform=`rotate(${rot}deg)`;
-    setTimeout(()=>{
-      const a=AREAS[idx], box=$('#wResult');
-      box.style.setProperty('--c',a.c);
-      box.innerHTML=`<span class="eyebrow">Cayó en</span><h3>${a.n}</h3><p class="q">${a.q}</p><div class="w-chips" id="wChips"></div>`;
-      box.style.animation='none'; void box.offsetWidth; box.style.animation='';
-      seenAreas.add(idx);
-      $('#wChips').innerHTML=AREAS.map((x,k)=>`<span class="${seenAreas.has(k)?'done':''}">${x.n}</span>`).join('');
-      const r=box.getBoundingClientRect(); burst(r.left+r.width/2,r.top+40);
-      spinning=false; $('#spin').disabled=false;
-    },4300);
-  };
   const seenAreas=new Set();
+  let rot=0, spinning=false;
+  function renderChips(sel){
+    $('#wChips').innerHTML=AREAS.map((x,k)=>`<button class="${seenAreas.has(k)?'done':''}${k===sel?' sel':''}" style="--ac:${x.c};--af:${x.fg}" data-k="${k}">${x.n}</button>`).join('');
+    $('#wChips').querySelectorAll('button').forEach(b=>b.onclick=()=>pickArea(+b.dataset.k));
+  }
+  function showArea(idx,how){
+    const a=AREAS[idx], box=$('#wResult');
+    box.style.setProperty('--c',a.c);
+    box.innerHTML=`<span class="eyebrow">${how}</span><h3>${a.n}</h3><p class="q">${a.q}</p><span class="w-hint">Toca un área para elegirla directamente</span><div class="w-chips" id="wChips"></div>`;
+    box.style.animation='none'; void box.offsetWidth; box.style.animation='';
+    seenAreas.add(idx); renderChips(idx);
+    const r=box.getBoundingClientRect(); burst(r.left+r.width/2,r.top+40);
+  }
+  function turnTo(idx,turns,jit,ms,how){
+    if(spinning) return; spinning=true; $('#spin').disabled=true;
+    const target=360-(idx*SEG+SEG/2)+jit;
+    rot += 360*turns + ((target - rot%360)+360)%360;
+    wheel.style.transition=`transform ${ms/1000}s cubic-bezier(.12,.8,.12,1)`;
+    wheel.style.transform=`rotate(${rot}deg)`;
+    setTimeout(()=>{ showArea(idx,how); spinning=false; $('#spin').disabled=false; },ms+100);
+  }
+  function pickArea(idx){ turnTo(idx,1,0,1200,'Área elegida') }
+  $('#spin').onclick=()=>turnTo(Math.floor(Math.random()*NA),5,(Math.random()-.5)*SEG*.6,4200,'Cayó en');
+  /* tocar un segmento de la ruleta también lo elige */
+  wheel.querySelectorAll('path').forEach((pth,i)=>{pth.style.cursor='pointer'; pth.addEventListener('click',()=>pickArea(i))});
+  wheel.querySelectorAll('text').forEach((t,i)=>{t.style.cursor='pointer'; t.addEventListener('click',()=>pickArea(i))});
+  renderChips(-1);
 
 
   /* =================== SECCIÓN 5 · LÍNEA DEL TIEMPO =================== */
@@ -3070,7 +3090,8 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
       <h4>Dinámica</h4>
       <ul><li>Invite a un aprendiz a pulsar <b>“Girar”</b> (o la barra espaciadora).</li>
       <li>El grupo responde la pregunta del área donde cae la ruleta; escuche 2 o 3 respuestas.</li>
-      <li>Las áreas ya vistas se marcan en la tarjeta.</li></ul>
+      <li>Para ir a un área concreta, tóquela en la ruleta o en la lista de la tarjeta: la ruleta gira hasta ella.</li>
+      <li>Las áreas ya vistas se marcan en azul oscuro.</li></ul>
       <h4>Importante</h4>
       <p>Complemente con los servicios y canales de bienestar reales de la subsede: horarios, responsables y convocatorias vigentes.</p>`,
     'La historia del SENA': `
@@ -3150,7 +3171,7 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
       <ul><li>Revise la <b>guía de aprendizaje</b>: el curso sigue sus cuatro momentos (reflexión inicial, contextualización, apropiación y transferencia).</li>
       <li>Tenga a mano el <b>plan concertado</b> y las <b>listas de chequeo</b> de desempeño y producto para registrar las evidencias.</li>
       <li>Si no habrá internet en el ambiente, descargue los documentos con anticipación.</li></ul>
-      <p>El botón <b>Versión PDF del curso</b> abre el documento compilado (34 páginas, con códigos QR para videos y documentos). También está en la portada y en la barra inferior.</p>
+      <p>La tarjeta <b>Curso en PDF</b> abre o descarga la versión compilada (34 páginas, con códigos QR para videos y documentos). También está en la portada y en la barra inferior.</p>
       <p>Esta sección no cuenta en el avance de secciones vistas del grupo.</p>`,
     'Taller Actividad 1': `
       <span class="time"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Actividad 1 de la guía · TDA: la pregunta</span>

@@ -20,6 +20,7 @@
 html,body{height:100%;overflow:hidden;background:var(--navy-2);color:var(--white);
   font-family:"Work Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+[hidden]{display:none!important}
 
 /* ============ ESCENARIO / DIAPOSITIVAS ============ */
 .stage{position:fixed;inset:0}
@@ -152,7 +153,8 @@ h1.title .line:nth-child(2) .w{transition-delay:.12s;color:var(--yellow)}
   box-shadow:0 14px 40px -12px rgba(0,0,0,.6);transition:opacity .4s}
 .dock.idle{opacity:.25}
 .dock button{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;transition:background .2s,color .2s;position:relative}
-.dock button:hover{background:rgba(255,255,255,.12)}
+.dock button:hover,.dock a:hover{background:rgba(255,255,255,.12)}
+.dock a[data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:52px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:600;background:#fff;color:var(--navy);padding:6px 10px;border-radius:6px;pointer-events:none}
 .dock button.active{background:var(--yellow);color:var(--navy)}
 .dock button:disabled{opacity:.3;cursor:default;background:none}
 .dock svg{width:20px;height:20px}
@@ -226,7 +228,7 @@ kbd{font:600 12px/1 "Work Sans",sans-serif;background:#eef1f7;border:1px solid #
 .reset{display:block;margin-top:4px;font-size:12px;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px}
 .reset:hover{color:#fff}
 
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(138px,calc((100% - 84px) / 7)),1fr));grid-auto-rows:max-content;gap:18px;flex:1;min-height:0;align-content:start;overflow:auto;padding:6px 4px 10px;margin:-6px -4px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(124px,calc((100% - 98px) / 8)),1fr));grid-auto-rows:max-content;gap:18px;flex:1;min-height:0;align-content:start;overflow:auto;padding:6px 4px 10px;margin:-6px -4px 0}
 .card{position:relative;text-align:left;border-radius:18px;overflow:hidden;background:#fff;color:var(--navy);min-height:0;display:flex;flex-direction:column;
   box-shadow:0 20px 45px -20px rgba(0,0,0,.65);opacity:0;transform:translateY(26px);transition:transform .6s var(--ease),opacity .6s,box-shadow .3s}
 .menu.is-active .card{opacity:1;transform:none;transition-delay:calc(.15s + var(--i)*.08s)}
@@ -243,7 +245,7 @@ kbd{font:600 12px/1 "Work Sans",sans-serif;background:#eef1f7;border:1px solid #
   transform:scale(0);transition:transform .5s var(--ease)}
 .card.is-done .done{transform:scale(1)}
 .card .txt{padding:34px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
-.card h3{font-size:clamp(14px,.9vmin + 8px,21px);font-weight:800;line-height:1.15}
+.card h3{font-size:clamp(13px,.9vmin + 7.5px,21px);font-weight:800;line-height:1.15}
 .card p{font-size:clamp(13.5px,.6vmin + 9px,15px);line-height:1.4;color:#4a5670;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card .go{display:none!important;display:none;margin-top:auto;padding-top:10px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--blue)}
 .card .go svg{transition:transform .3s var(--ease)}
@@ -727,8 +729,133 @@ mark{background:linear-gradient(transparent 55%,rgba(250,212,8,.55) 55%);color:v
 @media (max-width:1000px){.cl{grid-template-columns:1fr}.sec-inner{overflow:auto}.cf-mosaic{grid-template-columns:repeat(3,1fr)}}
 
 /* --- Versión --- */
-.ver{position:absolute;z-index:4;top:22px;right:24px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+.ver-box{position:absolute;z-index:4;top:22px;right:24px;display:flex;gap:8px;align-items:center}
+.ver-pdf{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.06em;color:#fff;text-decoration:none;padding:5px 12px 5px 9px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);background:rgba(3,22,58,.55);backdrop-filter:blur(6px);transition:all .2s}
+.ver-pdf svg{width:16px;height:16px}
+.ver-pdf:hover{background:#fff;color:var(--navy)}
+.ver{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
   color:var(--navy);background:var(--yellow);padding:6px 12px;border-radius:999px;box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}
+
+/* ============ SECCIÓN 12 · RETO FINAL ============ */
+.g-view{flex:1;min-height:0;display:flex;flex-direction:column}
+.g-view[hidden]{display:none}
+.g-setup{flex:1;min-height:0;display:grid;grid-template-columns:1.1fr 1fr;gap:3vw}
+.g-col{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;padding:2px}
+.g-h{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--yellow);margin-top:4px}
+.g-modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g-mode{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:16px;border-radius:16px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.15);transition:all .2s}
+.g-mode:hover{background:rgba(255,255,255,.11)}
+.g-mode.on{background:#fff;color:var(--navy);border-color:var(--yellow);box-shadow:0 0 0 3px var(--yellow)}
+.gm-ico{width:46px;height:46px;border-radius:12px;background:var(--yellow);color:var(--navy);display:grid;place-items:center}
+.gm-ico svg{width:26px;height:26px}
+.g-mode b{font-size:clamp(17px,1.5vmin + 8px,22px);font-weight:800}
+.g-mode small{font-size:13px;opacity:.75}
+.g-teamctl{display:flex;align-items:center;gap:14px}
+.g-teamctl[hidden]{display:none}
+.g-teamctl button{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.12);font-size:22px;font-weight:600}
+.g-teamctl button:hover{background:var(--yellow);color:var(--navy)}
+.g-teamctl b{font-size:22px}
+.g-names{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g-names.one{grid-template-columns:1fr}
+.g-name{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.18);border-left:6px solid var(--c);border-radius:12px;padding:4px 6px 4px 12px}
+.g-name input{flex:1;min-width:0;background:none;border:0;outline:none;color:#fff;font:600 clamp(15px,1.2vmin + 7px,19px) "Work Sans",sans-serif;padding:9px 0}
+.g-name input::placeholder{color:rgba(255,255,255,.4)}
+.g-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 12px 10px 16px;font-weight:600}
+.seg{display:flex;gap:4px;background:rgba(0,0,0,.2);padding:4px;border-radius:999px}
+.seg button{padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px;color:var(--ink-soft)}
+.seg button.on{background:var(--yellow);color:var(--navy)}
+.g-rules{background:#fff;color:var(--navy);border-radius:16px;padding:14px 18px;border-top:6px solid var(--blue)}
+.g-rules h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.g-rules li{margin:0 0 6px 18px;font-size:clamp(13.5px,1vmin + 6.5px,16px);line-height:1.4}
+.g-rules li[hidden]{display:none}
+#gStart{align-self:flex-start;margin-top:6px}
+/* juego */
+.g-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.g-turn{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:clamp(15px,1.4vmin + 7px,20px);padding:8px 16px 8px 8px;border-radius:999px;background:var(--c,var(--yellow));color:var(--fc,var(--navy))}
+.g-turn i{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.3);display:grid;place-items:center;font-style:normal;font-size:15px}
+.g-cat{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:7px 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.25);color:var(--yellow)}
+.g-qn{color:var(--ink-soft);font-weight:600;font-size:14px}
+.g-timer{position:relative;margin-left:auto;width:58px;height:58px}
+.g-timer svg{width:100%;height:100%;transform:rotate(-90deg)}
+.g-timer circle{fill:none;stroke-width:4}
+.g-timer .trk{stroke:rgba(255,255,255,.15)}
+.g-timer .val{stroke:var(--yellow);stroke-linecap:round;stroke-dasharray:119.4;transition:stroke-dashoffset 1s linear,stroke .3s}
+.g-timer.warn .val{stroke:var(--red)}
+.g-timer b{position:absolute;inset:0;display:grid;place-items:center;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.g-timer.off{visibility:hidden}
+.g-q{font-size:clamp(22px,3.2vmin + 7px,42px);font-weight:800;line-height:1.18;margin:2.2vh 0;max-width:42ch;animation:pop .45s var(--ease)}
+.g-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g-opt2{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;color:var(--navy);border-radius:14px;padding:12px 16px;font-weight:600;font-size:clamp(15px,1.4vmin + 7px,21px);line-height:1.25;
+  outline:4px solid transparent;outline-offset:2px;transition:transform .2s var(--ease),opacity .3s,outline-color .2s;animation:pop .4s var(--ease) backwards;animation-delay:calc(var(--i)*.06s)}
+.g-opt2:hover{transform:translateY(-3px)}
+.g-opt2 .let{width:42px;height:42px;border-radius:11px;background:var(--navy);color:var(--yellow);display:grid;place-items:center;font-size:20px;font-weight:800;flex:none}
+.g-opt2.ok{outline-color:#22c55e}.g-opt2.ok .let{background:#22c55e;color:#fff}
+.g-opt2.bad{outline-color:var(--red)}.g-opt2.bad .let{background:var(--red);color:#fff}
+.g-opt2.gone{opacity:.15;pointer-events:none}
+.g-opt2.dim{opacity:.45}
+.g-opt2[disabled]{cursor:default}.g-opt2[disabled]:hover{transform:none}
+.g-foot{display:flex;align-items:center;gap:14px;margin-top:2vh;min-height:58px}
+.g-joker{display:flex;flex-direction:column;align-items:center;justify-content:center;width:64px;height:58px;border-radius:14px;border:2px dashed var(--yellow);color:var(--yellow);font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.g-joker b{font-size:17px;letter-spacing:0}
+.g-joker:disabled{opacity:.25;cursor:default}
+.g-feedback{flex:1;font-size:clamp(14px,1.2vmin + 6px,18px);line-height:1.4}
+.g-feedback b.okc{color:#4ade80}.g-feedback b.badc{color:#ff6b84}
+.g-steal{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.g-steal[hidden]{display:none}
+.g-steal span{font-size:13px;color:var(--ink-soft);font-weight:600}
+.g-steal button{padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px;background:var(--c);color:var(--fc)}
+.g-board{margin-top:auto;padding-top:1.6vh;display:flex;gap:10px;flex-wrap:wrap}
+.g-sc{flex:1;min-width:130px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12);border-left:6px solid var(--c);border-radius:12px;padding:8px 12px;transition:all .3s}
+.g-sc.turn{background:rgba(255,255,255,.14);border-color:var(--c)}
+.g-sc .nm{font-weight:600;font-size:14px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-sc .pt{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.g-sc .st{font-size:12px;color:var(--yellow);font-weight:700}
+.g-sc.bump .pt{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.35);color:var(--yellow)}}
+/* final */
+.g-podium{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;gap:16px;padding-top:2vh}
+.pd{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(200px,24vw);animation:rise .9s var(--ease) backwards;animation-delay:var(--d)}
+@keyframes rise{from{opacity:0;transform:translateY(60px)}}
+.pd .who{font-weight:800;font-size:clamp(16px,1.6vmin + 7px,22px);text-align:center}
+.pd .pts{font-size:14px;color:var(--ink-soft);font-weight:600}
+.pd .blk{width:100%;height:var(--h);border-radius:16px 16px 0 0;background:var(--c);color:var(--fc);display:grid;place-items:start center;padding-top:14px;font-size:clamp(34px,5vmin,58px);font-weight:800;box-shadow:0 20px 40px -20px rgba(0,0,0,.7)}
+.pd .medal{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--yellow)}
+.g-solo{flex:1;display:grid;place-items:center;text-align:center}
+.g-solo .big{font-size:clamp(60px,12vmin,140px);font-weight:800;color:var(--yellow);line-height:1}
+.g-solo .stars{font-size:clamp(36px,6vmin,64px);letter-spacing:.1em;margin:1vh 0;color:var(--yellow)}
+.g-endmsg{text-align:center;color:var(--ink-soft);font-size:clamp(15px,1.4vmin + 6px,20px);margin:2vh auto 0;max-width:60ch}
+.g-endmsg b{color:#fff}
+@media (max-width:1000px){.g-setup,.g-opts{grid-template-columns:1fr}.sec-inner{overflow:auto}}
+
+/* ============ VOCABULARIO ============ */
+.v-tools{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.v-search{flex:1;min-width:260px;max-width:480px;display:flex;align-items:center;gap:10px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);color:var(--ink-soft)}
+.v-search:focus-within{border-color:var(--yellow)}
+.v-search input{flex:1;min-width:0;background:none;border:0;outline:none;color:#fff;font:600 clamp(15px,1.2vmin + 7px,19px) "Work Sans",sans-serif;padding:12px 0}
+.v-search input::placeholder{color:rgba(255,255,255,.45)}
+.v-cats{display:flex;flex-wrap:wrap;gap:6px}
+.v-cats button{padding:8px 12px;border-radius:999px;font-weight:600;font-size:13px;border:1.5px solid rgba(255,255,255,.22);color:var(--ink-soft);transition:all .2s}
+.v-cats button:hover{border-color:#fff;color:#fff}
+.v-cats button.on{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+.v-az{display:flex;flex-wrap:wrap;gap:4px;margin:1.8vh 0 1.4vh}
+.v-az button{width:clamp(26px,2.6vw,38px);height:clamp(26px,2.6vw,38px);border-radius:9px;font-weight:800;font-size:clamp(13px,1.1vmin + 6px,17px);background:rgba(255,255,255,.08);transition:all .2s}
+.v-az button:hover:not(:disabled){background:var(--yellow);color:var(--navy)}
+.v-az button.on{background:var(--yellow);color:var(--navy)}
+.v-az button:disabled{opacity:.22;cursor:default}
+.v-list{flex:1;min-height:0;overflow:auto;padding-right:6px;scroll-behavior:smooth}
+.v-grp{margin-bottom:2vh}
+.v-let{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;padding:4px 0 8px;background:linear-gradient(var(--navy-2) 70%,transparent)}
+.v-let b{width:44px;height:44px;border-radius:12px;background:var(--yellow);color:var(--navy);display:grid;place-items:center;font-size:24px;font-weight:800}
+.v-let i{flex:1;height:2px;background:rgba(255,255,255,.12)}
+.v-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px}
+.vt{background:#fff;color:var(--navy);border-radius:14px;padding:14px 16px;border-left:6px solid var(--c);animation:pop .35s var(--ease) backwards}
+.vt h3{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:clamp(16px,1.3vmin + 8px,20px);font-weight:800;line-height:1.2}
+.vt h3 small{flex:none;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:#6a7690;padding:3px 8px;border-radius:999px;background:#eef1f7}
+.vt p{margin-top:6px;font-size:clamp(13.5px,1vmin + 6.5px,16px);line-height:1.45;color:#3c4862}
+.vt p em{font-style:normal;color:var(--blue);font-weight:600;font-size:.92em}
+.vt mark{background:rgba(250,212,8,.5);padding:0 .1em;border-radius:2px}
+.v-empty{color:var(--ink-soft);text-align:center;padding:6vh 0;font-size:18px}
+.section.vocab{background:linear-gradient(160deg,#012555,#03163a)}
 
 /* --- Confeti --- */
 canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
@@ -826,7 +953,7 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
       <div class="gallery" id="gallery"></div>
     </div>
 
-    <span class="ver">Versión 1.0</span>
+    <div class="ver-box"><a class="ver-pdf" href="https://drive.google.com/file/d/1ysmpdCIYoj9sCaha64KsId7hdeMnjAA8/view?usp=sharing" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h1.5a1.5 1.5 0 0 1 0 3H8v-5M14 13v4M14 13h2M14 15h1.5"/></svg>Versión PDF</a><span class="ver">Versión 1.0</span></div>
     <div class="flag-strip"><i></i><i></i><i></i></div>
   </section>
 
@@ -902,8 +1029,9 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
         </div>
       </div>
       <div class="r-foot">
-        <p class="rnote"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>Los documentos están en Google Drive y requieren internet. Si la sesión será sin conexión, descárgalos con anticipación.</p>
-        <button class="btn-start sm" data-go="sec-0">Iniciar con la sección 1<span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></button>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;width:100%"><p class="rnote"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>Los documentos están en Google Drive y requieren internet. Si la sesión será sin conexión, descárgalos con anticipación.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn-ghost" href="https://drive.google.com/file/d/1ysmpdCIYoj9sCaha64KsId7hdeMnjAA8/view?usp=sharing" target="_blank" rel="noopener" style="text-decoration:none;padding:12px 18px;color:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h1.5a1.5 1.5 0 0 1 0 3H8v-5M14 13v4M14 13h2M14 15h1.5"/></svg>Versión PDF del curso</a>
+        <button class="btn-start sm" data-go="sec-0">Iniciar con la sección 1<span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></button></div></div>
       </div>
     </div>
     <div class="flag-strip"><i></i><i></i><i></i></div>
@@ -1694,12 +1822,87 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
     <div class="flag-strip"><i></i><i></i><i></i></div>
   </section>
 
-  <!-- ===================== SECCIÓN 12 · DESPEDIDA Y CLAUSURA ===================== -->
-  <section class="slide section close-sec" data-title="Lo que vivimos hoy" data-sec="12" id="sec-12">
+  <!-- ===================== SECCIÓN 12 · RETO FINAL (GAMIFICACIÓN) ===================== -->
+  <section class="slide section game" data-title="Reto final" data-sec="12" id="sec-g">
     <div class="sec-inner">
       <div class="sec-head">
         <span class="sec-num" style="font-size:clamp(24px,4vmin,40px)">12</span>
-        <div><span class="eyebrow">Sección 12 · Despedida y clausura</span><h2>Lo que vivimos hoy</h2></div>
+        <div><span class="eyebrow">Sección 12 · Repaso gamificado</span><h2 id="gTitle">Reto final SENA</h2></div>
+        <button class="back-menu" id="gRestart" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Nuevo juego</button>
+        <button class="back-menu" data-go="menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Menú</button>
+      </div>
+
+      <!-- Configuración -->
+      <div class="g-view" id="gSetup">
+        <div class="g-setup">
+          <div class="g-col">
+            <h3 class="g-h">1. ¿Cómo van a jugar?</h3>
+            <div class="g-modes">
+              <button class="g-mode on" data-mode="ind"><span class="gm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></span><b>Individual</b><small>Un aprendiz responde todas las preguntas</small></button>
+              <button class="g-mode" data-mode="team"><span class="gm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="7" r="3"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.5a3 3 0 0 1 0 6M21 21v-2a4 4 0 0 0-3-3.9"/></svg></span><b>En equipos</b><small>De 2 a 6 equipos, por turnos</small></button>
+            </div>
+            <h3 class="g-h">2. <span id="gNamesLbl">Nombre del participante</span></h3>
+            <div class="g-teamctl" id="gTeamCtl" hidden>
+              <button id="gMinus" aria-label="Menos equipos">−</button><span><b id="gTeamN">2</b> equipos</span><button id="gPlus" aria-label="Más equipos">+</button>
+            </div>
+            <div class="g-names" id="gNames"></div>
+          </div>
+          <div class="g-col">
+            <h3 class="g-h">3. Ajustes</h3>
+            <div class="g-opt"><span>Preguntas</span><div class="seg" id="gQn"><button data-v="8">8</button><button data-v="12" class="on">12</button><button data-v="16">16</button></div></div>
+            <div class="g-opt"><span>Tiempo por pregunta</span><div class="seg" id="gTime"><button data-v="20">20 s</button><button data-v="30" class="on">30 s</button><button data-v="0">Sin tiempo</button></div></div>
+            <div class="g-rules">
+              <h4>Reglas</h4>
+              <ul>
+                <li><b>100 puntos</b> por respuesta correcta, más un <b>bono por rapidez</b>.</li>
+                <li><b>Racha:</b> 3 aciertos seguidos suman 50 puntos extra.</li>
+                <li><b>Comodín 50/50</b>: una vez por participante o equipo.</li>
+                <li id="gRuleTeam" hidden><b>Rebote:</b> si el equipo en turno falla, otro equipo puede robar la pregunta por 50 puntos.</li>
+              </ul>
+            </div>
+            <button class="btn-start" id="gStart">¡Comenzar el reto!<span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Juego -->
+      <div class="g-view" id="gPlay" hidden>
+        <div class="g-bar">
+          <span class="g-turn" id="gTurn"></span>
+          <span class="g-cat" id="gCat"></span>
+          <span class="g-qn" id="gQnum"></span>
+          <div class="g-timer" id="gTimer"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="trk"/><circle cx="22" cy="22" r="19" class="val" id="gTRing"/></svg><b id="gTNum"></b></div>
+        </div>
+        <h3 class="g-q" id="gQ"></h3>
+        <div class="g-opts" id="gOpts"></div>
+        <div class="g-foot">
+          <button class="g-joker" id="gJoker"><b>50/50</b>Comodín</button>
+          <div class="g-feedback" id="gFb"></div>
+          <div class="g-steal" id="gSteal" hidden></div>
+          <button class="btn-start sm" id="gNext" hidden>Siguiente<span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></button>
+        </div>
+        <div class="g-board" id="gBoard"></div>
+      </div>
+
+      <!-- Resultados -->
+      <div class="g-view" id="gEnd" hidden>
+        <div class="g-podium" id="gPodium"></div>
+        <div class="g-endmsg" id="gEndMsg"></div>
+        <div class="r-foot" style="justify-content:center;gap:14px">
+          <button class="btn-ghost" id="gAgain">Jugar de nuevo</button>
+          <button class="btn-start sm" data-go="sec-12">Ir a la despedida<span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></button>
+        </div>
+      </div>
+    </div>
+    <div class="flag-strip"><i></i><i></i><i></i></div>
+  </section>
+
+  <!-- ===================== SECCIÓN 13 · DESPEDIDA Y CLAUSURA ===================== -->
+  <section class="slide section close-sec" data-title="Lo que vivimos hoy" data-sec="13" id="sec-12">
+    <div class="sec-inner">
+      <div class="sec-head">
+        <span class="sec-num" style="font-size:clamp(24px,4vmin,40px)">13</span>
+        <div><span class="eyebrow">Sección 13 · Despedida y clausura</span><h2>Lo que vivimos hoy</h2></div>
         <button class="back-menu" data-go="menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Menú</button>
       </div>
       <div class="cl">
@@ -1720,7 +1923,7 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
     <div class="flag-strip"><i></i><i></i><i></i></div>
   </section>
 
-  <section class="slide close-final" data-title="Clausura" data-sec="12" id="sec-12b">
+  <section class="slide close-final" data-title="Clausura" data-sec="13" id="sec-12b">
     <div class="cf-mosaic" id="cfMosaic"></div>
     <div class="cf-veil"></div>
     <div class="cf-in">
@@ -1738,6 +1941,25 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
     <div class="flag-strip"><i></i><i></i><i></i></div>
   </section>
 
+  <!-- ===================== VOCABULARIO ===================== -->
+  <section class="slide section vocab" data-title="Vocabulario" id="vocab">
+    <div class="sec-inner">
+      <div class="sec-head">
+        <span class="sec-num" style="font-size:clamp(20px,3.2vmin,32px)">A–Z</span>
+        <div><span class="eyebrow">Consulta · Términos del curso</span><h2>Vocabulario</h2></div>
+        <button class="back-menu" id="vBack" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>Volver</button>
+        <button class="back-menu" data-go="menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Menú</button>
+      </div>
+      <div class="v-tools">
+        <label class="v-search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="vQ" placeholder="Buscar un término…" autocomplete="off"></label>
+        <div class="v-cats" id="vCats"></div>
+      </div>
+      <div class="v-az" id="vAz"></div>
+      <div class="v-list" id="vList"></div>
+    </div>
+    <div class="flag-strip"><i></i><i></i><i></i></div>
+  </section>
+
 </main>
 
 <!-- Barra del instructor -->
@@ -1748,6 +1970,8 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
   <span class="count" id="count">1 / 2</span>
   <button id="bNext" data-tip="Siguiente (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
   <span class="sep"></span>
+  <a id="bPdf" href="https://drive.google.com/file/d/1ysmpdCIYoj9sCaha64KsId7hdeMnjAA8/view?usp=sharing" target="_blank" rel="noopener" data-tip="Versión PDF del curso" style="width:42px;height:42px;border-radius:11px;display:grid;place-items:center;color:inherit;position:relative"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h1.5a1.5 1.5 0 0 1 0 3H8v-5M14 13v4M14 13h2M14 15h1.5"/></svg></a>
+  <button id="bVocab" data-tip="Vocabulario (V)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5"/><path d="M8 11l2.5-5L13 11M8.8 9.5h3.4"/></svg></button>
   <button id="bNotes" data-tip="Guion del instructor (N)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></button>
   <button id="bFull" data-tip="Pantalla completa (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </nav>
@@ -1869,7 +2093,7 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
 
 
   /* ---------- Secciones del curso (agregar aquí las nuevas) ---------- */
-  const MOMENTS=[['Reflexión inicial','#FAD408','#012555'],['Contextualización','#0F5BE6','#ffffff'],['Apropiación','#FA012A','#ffffff'],['Transferencia','#012555','#ffffff'],['Para el instructor','#9aa6bd','#012555'],['Cierre','#FAD408','#012555']];
+  const MOMENTS=[['Reflexión inicial','#FAD408','#012555'],['Contextualización','#0F5BE6','#ffffff'],['Apropiación','#FA012A','#ffffff'],['Transferencia','#012555','#ffffff'],['Para el instructor','#9aa6bd','#012555'],['Cierre','#FAD408','#012555'],['Consulta','#22c55e','#012555']];
   const SECTIONS=[
     {n:0, m:4, id:'sec-r', title:'Recursos del instructor', type:'Documentos', photo:24,
      desc:'Guía de aprendizaje, plan concertado y listas de chequeo.'},
@@ -1896,8 +2120,13 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
     {n:11, m:3, id:'sec-9', title:'Agencia Pública de Empleo', type:'Video + reto', photo:14,
      desc:'Conoce el servicio gratuito del SENA que te conecta con el empleo.'}
 ,
-    {n:12, m:5, id:'sec-12', title:'Despedida y clausura', type:'Cierre', photo:3,
+    {n:12, m:5, id:'sec-g', title:'Reto final', type:'Juego', photo:17,
+     desc:'Repasa los temas del curso jugando, de forma individual o en equipos.'},
+    {n:13, m:5, id:'sec-12', title:'Despedida y clausura', type:'Cierre', photo:3,
      desc:'Recordamos lo vivido, sellamos nuestros compromisos y celebramos.'}
+,
+    {n:'A–Z', m:6, id:'vocab', title:'Vocabulario', type:'Consulta', photo:9,
+     desc:'Términos del curso en orden alfabético, con buscador.'}
   ];
   const ICON={Doc:'',Video:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>'};
   let seen=new Set();
@@ -1911,7 +2140,7 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
       c.className='card'+(seen.has(sec.n)?' is-done':''); c.style.setProperty('--i',i); c.style.setProperty('--mcb',MOMENTS[sec.m][1]);
       c.innerHTML=`<div class="ph"><img src="${photos[sec.photo].src}" alt=""><span class="type">${sec.type.includes('Video')?ICON.Video:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6"/></svg>'}${sec.type}</span>
         <span class="done"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></div>
-        <span class="num">${sec.n}</span><div class="txt"><span class="mom" style="--mc:${MOMENTS[sec.m][1]}">${MOMENTS[sec.m][0]}</span><h3>${sec.title}</h3><p>${sec.desc}</p><span class="go">Entrar a la sección <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></div><span class="bar3"></span>`;
+        <span class="num"${String(sec.n).length>2?' style="font-size:18px"':''}>${sec.n}</span><div class="txt"><span class="mom" style="--mc:${MOMENTS[sec.m][1]}">${MOMENTS[sec.m][0]}</span><h3>${sec.title}</h3><p>${sec.desc}</p><span class="go">Entrar a la sección <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></div><span class="bar3"></span>`;
       c.onclick=()=>goId(sec.id);
       cards.appendChild(c);
     });
@@ -2474,11 +2703,237 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
   function party(){const W=innerWidth,H=innerHeight;[[.5,.45],[.2,.6],[.8,.6]].forEach(([x,y],k)=>setTimeout(()=>burst(W*x,H*y),k*350))}
   $('#cfParty').onclick=party;
 
+
+  /* =================== SECCIÓN 12 · RETO FINAL =================== */
+  const GQ=[
+    {c:'Historia',q:'¿En qué año se creó el SENA?',o:['1957','1974','1991','2001'],a:0},
+    {c:'Historia',q:'¿Quién fue el fundador y primer director del SENA?',o:['Francis Blanchard','Rodolfo Martínez Tono','Gustavo Rojas Pinilla','Raimundo Emiliani'],a:1},
+    {c:'Historia',q:'¿Qué norma creó el SENA el 21 de junio de 1957?',o:['La Ley 119 de 1994','El Acuerdo 009 de 2024','El Decreto Ley 118','La Constitución de 1991'],a:2},
+    {c:'Institucionalidad',q:'En el escudo del SENA, ¿qué representa el piñón?',o:['El sector agrícola','El comercio y los servicios','El sector industrial','La minería'],a:2},
+    {c:'Institucionalidad',q:'¿Qué símbolo del escudo está ligado al sector primario y extractivo?',o:['El caduceo','El café','El piñón','La antorcha'],a:1},
+    {c:'Institucionalidad',q:'La estructura del SENA es tripartita. ¿Quiénes participan?',o:['Estudiantes, docentes y padres','Trabajadores, empleadores y Gobierno','Alcaldías, gobernaciones y Nación','Empresas, bancos y universidades'],a:1},
+    {c:'Institucionalidad',q:'¿Cuál de estos es un principio del SENA?',o:['Primero la vida','Ganar a toda costa','El interés particular primero','La competencia individual'],a:0},
+    {c:'Estilos de aprendizaje',q:'Una persona que aprende mejor practicando y moviéndose tiene un estilo…',o:['Visual','Auditivo','Kinestésico','Lector'],a:2},
+    {c:'Estilos de aprendizaje',q:'Según Kolb, ¿cuántos estilos de aprendizaje hay?',o:['Dos','Tres','Cuatro','Seis'],a:2},
+    {c:'Estilos de aprendizaje',q:'¿Qué estilo de Kolb prefiere aplicar las ideas para resolver problemas prácticos?',o:['Divergente','Asimilador','Convergente','Acomodador'],a:2},
+    {c:'Reglamento',q:'¿Qué acuerdo contiene el actual Reglamento del Aprendiz?',o:['Acuerdo 007 de 2012','Acuerdo 009 de 2024','Acuerdo 118 de 1957','Acuerdo 001 de 2020'],a:1},
+    {c:'Reglamento',q:'Faltaste por una calamidad. ¿Hasta cuándo puedes justificarlo?',o:['El mismo día','5 días hábiles después, con soportes','Al final del trimestre','No se puede justificar'],a:1},
+    {c:'Reglamento',q:'¿Cuáles son los juicios de evaluación en el SENA?',o:['De 1 a 5','Excelente, bueno, regular','Aprobado y No aprobado','A, B, C y D'],a:2},
+    {c:'Reglamento',q:'En formación presencial, ¿cuántos días seguidos de inasistencia injustificada se consideran deserción?',o:['1','3','10','15'],a:1},
+    {c:'Reglamento',q:'Tu usuario y contraseña de las plataformas SENA son…',o:['Compartibles con tu equipo','Personales e intransferibles','Del instructor','Públicos'],a:1},
+    {c:'Reglamento',q:'¿Cuál es la primera medida formativa ante un incumplimiento?',o:['Cancelación de matrícula','Condicionamiento','Llamado de atención','Multa'],a:2},
+    {c:'Bienestar',q:'¿Cuál es el propósito principal del bienestar al aprendiz?',o:['Cobrar servicios extra','Acompañarte para que permanezcas y te certifiques','Reemplazar la formación','Organizar solo eventos deportivos'],a:1},
+    {c:'Biblioteca',q:'Son las 10 p. m. y necesitas un libro electrónico. ¿Dónde lo buscas?',o:['En la biblioteca digital del SENA','En la portería','Solo en la biblioteca física','En ninguna parte'],a:0},
+    {c:'APE',q:'Registrar tu hoja de vida en la Agencia Pública de Empleo cuesta…',o:['Un salario mínimo','Depende de la empresa','Nada: es gratuito y sin intermediarios','Una comisión del 10 %'],a:2},
+    {c:'APE',q:'Además de vacantes, ¿qué ofrece la Agencia Pública de Empleo?',o:['Préstamos bancarios','Orientación ocupacional','Venta de uniformes','Certificados de estudio'],a:1}
+  ];
+  const GCOL=[['#FAD408','#012555'],['#0F5BE6','#ffffff'],['#FA012A','#ffffff'],['#ffffff','#012555'],['#22c55e','#012555'],['#ff8a00','#012555']];
+  const DEFN=['Equipo Amarillo','Equipo Azul','Equipo Rojo','Equipo Blanco','Equipo Verde','Equipo Naranja'];
+  const G={mode:'ind',teams:2,qn:12,time:30};
+  const gv=id=>['gSetup','gPlay','gEnd'].forEach(v=>$('#'+v).hidden=v!==id);
+  function renderNames(){
+    const n=G.mode==='ind'?1:G.teams, box=$('#gNames'), old=[...box.querySelectorAll('input')].map(x=>x.value);
+    box.className='g-names'+(n===1?' one':'');
+    box.innerHTML=Array.from({length:n},(_,i)=>`<label class="g-name" style="--c:${GCOL[i][0]}"><input maxlength="24" placeholder="${G.mode==='ind'?'Nombre del aprendiz':DEFN[i]}" value="${(old[i]||'').replace(/"/g,'&quot;')}"></label>`).join('');
+    $('#gNamesLbl').textContent=G.mode==='ind'?'Nombre del participante':'Nombres de los equipos';
+    $('#gTeamCtl').hidden=G.mode==='ind'; $('#gTeamN').textContent=G.teams; $('#gRuleTeam').hidden=G.mode==='ind';
+  }
+  document.querySelectorAll('.g-mode').forEach(b=>b.onclick=()=>{G.mode=b.dataset.mode;document.querySelectorAll('.g-mode').forEach(x=>x.classList.toggle('on',x===b));renderNames()});
+  $('#gMinus').onclick=()=>{G.teams=Math.max(2,G.teams-1);renderNames()};
+  $('#gPlus').onclick=()=>{G.teams=Math.min(6,G.teams+1);renderNames()};
+  [['#gQn','qn'],['#gTime','time']].forEach(([id,k])=>$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{G[k]=+b.dataset.v;$(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}));
+  renderNames();
+
+  let P=[],QS2=[],gi=0,turn=0,tLeft=0,tInt=null,answered=false,stealing=false,gone=[];
+  function startGame(){
+    const names=[...$('#gNames').querySelectorAll('input')].map((x,i)=>x.value.trim()||x.placeholder);
+    P=names.map((n,i)=>({n:G.mode==='ind'&&n==='Nombre del aprendiz'?'Participante':n,c:GCOL[i][0],fc:GCOL[i][1],pts:0,streak:0,ok:0,joker:true}));
+    // equilibrar categorías: mezclar y tomar
+    QS2=[...GQ].sort(()=>Math.random()-.5).slice(0,Math.min(G.qn,GQ.length));
+    gi=0;turn=0; $('#gRestart').hidden=false; gv('gPlay'); renderQ2();
+  }
+  $('#gStart').onclick=startGame;
+  $('#gAgain').onclick=()=>{gv('gSetup');$('#gRestart').hidden=true};
+  $('#gRestart').onclick=()=>{clearInterval(tInt);gv('gSetup');$('#gRestart').hidden=true};
+  function renderBoard(bump){
+    $('#gBoard').innerHTML=P.map((p,i)=>`<div class="g-sc${i===turn?' turn':''}${i===bump?' bump':''}" style="--c:${p.c}"><span class="nm">${p.n}</span>${p.streak>=2?`<span class="st">🔥${p.streak}</span>`:''}<span class="pt">${p.pts}</span></div>`).join('');
+  }
+  function renderQ2(){
+    const Q=QS2[gi], p=P[turn]; answered=false; stealing=false; gone=[];
+    const t=$('#gTurn'); t.style.setProperty('--c',p.c); t.style.setProperty('--fc',p.fc);
+    t.innerHTML=`<i>${G.mode==='ind'?'★':turn+1}</i>${G.mode==='ind'?p.n:'Turno: '+p.n}`;
+    $('#gCat').textContent=Q.c; $('#gQnum').textContent=`Pregunta ${gi+1} de ${QS2.length}`;
+    const q=$('#gQ'); q.textContent=Q.q; q.style.animation='none'; void q.offsetWidth; q.style.animation='';
+    $('#gOpts').innerHTML=Q.o.map((o,k)=>`<button class="g-opt2" style="--i:${k}" data-k="${k}"><span class="let">${'ABCD'[k]}</span><span>${o}</span></button>`).join('');
+    $('#gOpts').querySelectorAll('.g-opt2').forEach(b=>b.onclick=()=>answerG(+b.dataset.k));
+    $('#gFb').innerHTML=''; $('#gSteal').hidden=true; $('#gNext').hidden=true;
+    $('#gJoker').disabled=!p.joker;
+    renderBoard(); startTimer();
+  }
+  function startTimer(){
+    clearInterval(tInt); const box=$('#gTimer');
+    if(!G.time){box.classList.add('off');return} box.classList.remove('off','warn');
+    tLeft=G.time; const ring=$('#gTRing'); const upd=()=>{$('#gTNum').textContent=tLeft; ring.style.strokeDashoffset=119.4*(1-tLeft/G.time); box.classList.toggle('warn',tLeft<=5)};
+    ring.style.transition='none'; upd(); void ring.offsetWidth; ring.style.transition='';
+    tInt=setInterval(()=>{tLeft--; upd(); if(tLeft<=0){clearInterval(tInt); if(!answered) answerG(-1)}},1000);
+  }
+  $('#gJoker').onclick=()=>{
+    const p=P[turn]; if(!p.joker||answered) return; p.joker=false; $('#gJoker').disabled=true;
+    const Q=QS2[gi]; const wrong=[0,1,2,3].filter(k=>k!==Q.a).sort(()=>Math.random()-.5).slice(0,2); gone=wrong;
+    wrong.forEach(k=>$('#gOpts').children[k].classList.add('gone'));
+  };
+  function reveal(k,by){
+    const Q=QS2[gi];
+    $('#gOpts').querySelectorAll('.g-opt2').forEach((b,j)=>{b.disabled=true; if(j===Q.a) b.classList.add('ok'); else if(j===k) b.classList.add('bad'); else if(!gone.includes(j)) b.classList.add('dim')});
+  }
+  function answerG(k){
+    if(answered) return; answered=true; clearInterval(tInt);
+    const Q=QS2[gi], p=P[turn];
+    if(k===Q.a){
+      const bonus=G.time?Math.round(50*tLeft/G.time):0; p.streak++; p.ok++;
+      let pts=100+bonus, extra=''; if(p.streak%3===0){pts+=50; extra=' · ¡Racha de 3! +50'}
+      p.pts+=pts; reveal(k);
+      $('#gFb').innerHTML=`<b class="okc">¡Correcto!</b> +${pts} puntos${bonus?` (incluye ${bonus} por rapidez)`:''}${extra}`;
+      const r=$('#gOpts').children[k].getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/2);
+      renderBoard(turn); $('#gNext').hidden=false;
+    } else {
+      p.streak=0; reveal(k);
+      const others=P.map((x,i)=>i).filter(i=>i!==turn);
+      if(G.mode==='team' && others.length){
+        // permitir rebote: ocultar la respuesta correcta mientras otros intentan
+        $('#gOpts').querySelectorAll('.g-opt2').forEach((b,j)=>{b.classList.remove('ok'); if(j!==k&&!gone.includes(j)){b.classList.remove('dim');b.disabled=false}});
+        stealing=true;
+        $('#gFb').innerHTML=`<b class="badc">${k<0?'¡Se acabó el tiempo!':'Respuesta incorrecta.'}</b> ¿Otro equipo quiere robar?`;
+        const st=$('#gSteal'); st.hidden=false;
+        st.innerHTML='<span>Roba:</span>'+others.map(i=>`<button style="--c:${P[i].c};--fc:${P[i].fc}" data-i="${i}">${P[i].n}</button>`).join('')+'<button style="--c:rgba(255,255,255,.15);--fc:#fff" data-i="-1">Nadie</button>';
+        st.querySelectorAll('button').forEach(b=>b.onclick=()=>steal(+b.dataset.i,k));
+      } else {
+        $('#gFb').innerHTML=`<b class="badc">${k<0?'¡Se acabó el tiempo!':'Incorrecto.'}</b> La respuesta era <b>${'ABCD'[Q.a]}: ${Q.o[Q.a]}</b>.`;
+        renderBoard(); $('#gNext').hidden=false;
+      }
+    }
+  }
+  let stealer=-1;
+  function steal(i,firstK){
+    $('#gSteal').hidden=true; const Q=QS2[gi];
+    if(i<0){ reveal(firstK); $('#gFb').innerHTML=`Nadie robó. La respuesta era <b>${'ABCD'[Q.a]}: ${Q.o[Q.a]}</b>.`; $('#gNext').hidden=false; stealing=false; return; }
+    stealer=i; $('#gFb').innerHTML=`<b style="color:${P[i].c}">${P[i].n}</b> intenta robar: elijan una opción.`;
+    $('#gOpts').querySelectorAll('.g-opt2').forEach((b,j)=>{b.onclick=()=>{
+      if(!stealing) return; stealing=false;
+      $('#gOpts').querySelectorAll('.g-opt2').forEach(x=>{x.classList.remove('bad','dim')});
+      reveal(j===Q.a?-2:j); if(firstK>=0) $('#gOpts').children[firstK].classList.add('bad');
+      if(j===Q.a){P[i].pts+=50; $('#gFb').innerHTML=`<b class="okc">¡Robo exitoso!</b> ${P[i].n} gana 50 puntos.`; const r=b.getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/2); renderBoard(i)}
+      else {$('#gFb').innerHTML=`<b class="badc">Robo fallido.</b> La respuesta era <b>${'ABCD'[Q.a]}: ${Q.o[Q.a]}</b>.`; renderBoard()}
+      $('#gNext').hidden=false;
+    }});
+  }
+  window.__gAns=()=>QS2[gi].a;
+  $('#gNext').onclick=()=>{ gi++; if(gi>=QS2.length) return endGame(); if(G.mode==='team') turn=(turn+1)%P.length; renderQ2(); };
+  function endGame(){
+    clearInterval(tInt); gv('gEnd');
+    const order=P.map((p,i)=>({...p,i})).sort((a,b)=>b.pts-a.pts);
+    if(G.mode==='ind'){
+      const p=order[0], pct=p.ok/QS2.length, st=pct>=.9?3:pct>=.6?2:pct>=.3?1:0;
+      $('#gPodium').innerHTML=`<div class="g-solo"><div><span class="medal" style="font-size:14px;letter-spacing:.2em;color:var(--yellow);font-weight:700;text-transform:uppercase">${p.n}</span><div class="big">${p.pts}</div><div class="stars">${'★'.repeat(st)}<span style="opacity:.25">${'★'.repeat(3-st)}</span></div><div style="color:var(--ink-soft)">${p.ok} de ${QS2.length} respuestas correctas</div></div></div>`;
+      $('#gEndMsg').innerHTML=st===3?'<b>¡Excelente!</b> Dominas los temas de la inducción.':st===2?'<b>¡Muy bien!</b> Conoces buena parte de lo visto hoy.':'<b>¡Buen intento!</b> Repasa las secciones del menú y vuelve a jugar.';
+    } else {
+      const show=[order[1],order[0],order[2]].filter(Boolean), H={0:'34vh',1:'24vh',2:'17vh'}, M=['1.er lugar','2.º lugar','3.er lugar'];
+      $('#gPodium').innerHTML=show.map(p=>{const r=order.indexOf(p);return `<div class="pd" style="--d:${(2-r)*.25}s"><span class="medal">${M[r]}</span><span class="who">${p.n}</span><span class="pts">${p.pts} puntos</span><div class="blk" style="--h:${H[r]};--c:${p.c};--fc:${p.fc}">${r+1}</div></div>`}).join('');
+      const rest=order.slice(3).map((p,k)=>`${k+4}. ${p.n} (${p.pts})`).join(' · ');
+      $('#gEndMsg').innerHTML=`<b>¡Felicitaciones, ${order[0].n}!</b> Todos los equipos demostraron lo aprendido hoy.${rest?'<br>'+rest:''}`;
+    }
+    setTimeout(()=>{const W=innerWidth,H=innerHeight;[[.5,.4],[.25,.55],[.75,.55]].forEach(([x,y],k)=>setTimeout(()=>burst(W*x,H*y),k*300))},500);
+  }
+
+
+  /* =================== VOCABULARIO =================== */
+  const VC={'Institución':'#FAD408','Reglamento':'#FA012A','Aprendizaje':'#0F5BE6','Servicios':'#22c55e','Formación':'#012555'};
+  const VOC=[
+    ['Acomodador','Aprendizaje','Estilo de aprendizaje del modelo de Kolb: aprende haciendo, le gustan los retos y la experiencia práctica.'],
+    ['Agencia Pública de Empleo (APE)','Servicios','Servicio público y gratuito del SENA que conecta a las personas con empresas: registro de hoja de vida, vacantes, orientación ocupacional y ferias de empleo. <em>ape.sena.edu.co</em>'],
+    ['Ajustes razonables','Reglamento','Adaptaciones que puede solicitar un aprendiz con discapacidad o de un grupo de especial protección para desarrollar su formación en igualdad de condiciones. <em>Art. 5</em>'],
+    ['Aprendiz','Formación','Persona matriculada en un programa de formación del SENA. Es el centro de la misión institucional y corresponsable de su propio proceso de aprendizaje.'],
+    ['Asimilador','Aprendizaje','Estilo de Kolb: organiza la información en ideas y modelos claros y lógicos.'],
+    ['Auditivo','Aprendizaje','Estilo de aprendizaje de quien aprende mejor escuchando, conversando y explicando en voz alta.'],
+    ['Biblioteca digital','Servicios','Recursos de información del SENA disponibles en línea: catálogos y bases de datos electrónicas. <em>biblioteca.sena.edu.co</em>'],
+    ['Bienestar al aprendiz','Servicios','Plan que acompaña al aprendiz más allá del ambiente de formación (deporte, cultura, salud, apoyos, liderazgo) para que permanezca y se certifique.'],
+    ['Caduceo','Institución','Símbolo del escudo del SENA asociado al sector de comercio y servicios.'],
+    ['Café','Institución','Símbolo del escudo del SENA ligado al sector primario y extractivo.'],
+    ['Cancelación de matrícula','Reglamento','Sanción por faltas graves o gravísimas, deserción o incumplimiento del condicionamiento. Para un programa laboral o tecnológico, se debe esperar seis meses antes de presentarse a otro. <em>Art. 47</em>'],
+    ['Certificación','Formación','Obtención del certificado o título al aprobar todos los resultados de aprendizaje y cumplir los requisitos del programa.'],
+    ['Condicionamiento de matrícula','Reglamento','Sanción recomendada por el comité de evaluación y seguimiento cuando no se cumple el plan de mejoramiento. Durante este tiempo se pierden estímulos e incentivos. <em>Art. 47</em>'],
+    ['Convergente','Aprendizaje','Estilo de Kolb: aplica las ideas para resolver problemas prácticos.'],
+    ['Debido proceso','Reglamento','Derecho del aprendiz a ser notificado, escuchado y a defenderse en cualquier actuación académica o disciplinaria. <em>Art. 5</em>'],
+    ['Deberes','Reglamento','Compromisos del aprendiz: asistir puntualmente, entregar evidencias, cuidar los ambientes, mantener sus datos actualizados, entre otros. <em>Art. 8</em>'],
+    ['Deserción','Reglamento','En formación presencial, 3 días seguidos o 5 días en total de inasistencia sin justificar. Es falta grave y lleva a la cancelación de la matrícula. <em>Art. 30</em>'],
+    ['Divergente','Aprendizaje','Estilo de Kolb: observa desde distintos puntos de vista; es imaginativo y sensible.'],
+    ['Enfoque diferencial','Reglamento','Principio que reconoce las características particulares de cada persona y comunidad: edad, género, etnia, discapacidad o cultura.'],
+    ['Estilo de aprendizaje','Aprendizaje','Forma preferida en la que una persona percibe y procesa la información para aprender. Ningún estilo es mejor que otro.'],
+    ['Evidencia de aprendizaje','Formación','Producto o desempeño que demuestra lo aprendido y que el instructor valora con instrumentos como las listas de chequeo.'],
+    ['Falta','Reglamento','Incumplimiento del reglamento. Puede ser leve, grave o gravísima según su impacto y su intención. <em>Capítulo V</em>'],
+    ['Formación profesional integral','Formación','Proceso que el SENA ofrece para el desarrollo técnico, social y humano de las personas, para su incorporación a actividades productivas.'],
+    ['Guía de aprendizaje','Formación','Documento que orienta las actividades de formación por momentos: reflexión inicial, contextualización, apropiación y transferencia.'],
+    ['Inducción','Formación','Proceso inicial para conocer el SENA, el reglamento, el bienestar y lo necesario para culminar y certificarse. Es un derecho del aprendiz. <em>Art. 5</em>'],
+    ['Instructor','Formación','Persona que orienta y acompaña el proceso formativo del aprendiz y valora sus evidencias.'],
+    ['Juicio de evaluación','Reglamento','Resultado de la evaluación en el SENA: APROBADO o NO APROBADO. Se conoce dentro de los 8 días hábiles y puede pedirse revisión. <em>Art. 32 y 38</em>'],
+    ['Kinestésico','Aprendizaje','Estilo de aprendizaje de quien aprende mejor haciendo, practicando y moviéndose.'],
+    ['Kolb, David','Aprendizaje','Teórico que propuso el ciclo de aprendizaje en cuatro momentos y cuatro estilos: divergente, asimilador, convergente y acomodador.'],
+    ['Llamado de atención','Reglamento','Medida formativa escrita, primer paso ante un incumplimiento académico o disciplinario. <em>Art. 46</em>'],
+    ['Logosímbolo','Institución','Imagen gráfica del SENA que sintetiza los enfoques de su formación, en la que la persona es responsable de su propio aprendizaje.'],
+    ['Misión','Institución','Razón de ser del SENA: invertir en el desarrollo social y técnico de los trabajadores colombianos mediante la formación profesional integral. <em>Ley 119 de 1994</em>'],
+    ['Orientación ocupacional','Servicios','Servicio de la APE que ayuda a preparar la hoja de vida, la entrevista y la búsqueda de empleo.'],
+    ['Piñón','Institución','Símbolo del escudo del SENA que representa el sector industrial.'],
+    ['Plan de mejoramiento','Reglamento','Actividades y compromisos concertados con el instructor para superar dificultades académicas o disciplinarias. <em>Art. 46</em>'],
+    ['Principios','Institución','Bases de la actuación ética del SENA: primero la vida, la dignidad del ser humano, la libertad con responsabilidad, el bien común y la formación para la vida y el trabajo.'],
+    ['Programa de formación','Formación','Conjunto organizado de competencias y resultados de aprendizaje que conduce a una certificación.'],
+    ['Reglamento del aprendiz','Reglamento','Norma que reúne los derechos, deberes, requisitos y el régimen de faltas y medidas del aprendiz. Hoy es el Acuerdo 009 de 2024.'],
+    ['Repositorio institucional','Servicios','Espacio digital con documentos y memoria del SENA. <em>repositorio.sena.edu.co</em>'],
+    ['Resultado de aprendizaje','Formación','Lo que el aprendiz debe saber, hacer y ser capaz de demostrar al finalizar una parte de su formación.'],
+    ['SENA','Institución','Servicio Nacional de Aprendizaje. Creado el 21 de junio de 1957 mediante el Decreto Ley 118; su fundador fue Rodolfo Martínez Tono.'],
+    ['Tripartita (estructura)','Institución','Forma de organización del SENA en la que participan trabajadores, empleadores y Gobierno.'],
+    ['Visión','Institución','Lo que el SENA se propone ser: estar a la vanguardia de la cualificación del talento humano a nivel nacional e internacional.'],
+    ['Visual','Aprendizaje','Estilo de aprendizaje de quien aprende mejor viendo: imágenes, esquemas, colores y demostraciones.'],
+    ['Vocero','Reglamento','Aprendiz elegido por su grupo para representarlo. Todo aprendiz puede elegir y ser elegido. <em>Art. 5 y 7</em>']
+  ];
+  const vNorm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  VOC.sort((a,b)=>vNorm(a[0]).localeCompare(vNorm(b[0])));
+  let vCat='Todos', vLetter=null;
+  $('#vCats').innerHTML=['Todos',...Object.keys(VC)].map(c=>`<button class="${c==='Todos'?'on':''}" data-c="${c}">${c}</button>`).join('');
+  $('#vCats').querySelectorAll('button').forEach(b=>b.onclick=()=>{vCat=b.dataset.c;$('#vCats').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderVoc()});
+  $('#vQ').addEventListener('input',()=>{vLetter=null;renderVoc()});
+  function renderVoc(){
+    const q=vNorm($('#vQ').value.trim());
+    const L=VOC.filter(([t,c,d])=>(vCat==='Todos'||c===vCat)&&(!q||vNorm(t).includes(q)||vNorm(d.replace(/<[^>]+>/g,'')).includes(q)));
+    const groups={}; L.forEach(v=>{const k=vNorm(v[0])[0].toUpperCase(); (groups[k]=groups[k]||[]).push(v)});
+    $('#vAz').innerHTML='ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('').map(l=>`<button data-l="${l}" ${groups[l]?'':'disabled'}>${l}</button>`).join('');
+    $('#vAz').querySelectorAll('button:not(:disabled)').forEach(b=>b.onclick=()=>{
+      $('#vAz').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+      const g=document.getElementById('vg-'+b.dataset.l); if(g) $('#vList').scrollTop=g.offsetTop-$('#vList').offsetTop});
+    const hl=t=>{if(!q) return t; const i=vNorm(t).indexOf(q); return i<0?t:t.slice(0,i)+'<mark>'+t.slice(i,i+q.length)+'</mark>'+t.slice(i+q.length)};
+    $('#vList').innerHTML=Object.keys(groups).length?Object.keys(groups).map(l=>`<div class="v-grp" id="vg-${l}"><div class="v-let"><b>${l}</b><i></i></div><div class="v-items">${
+      groups[l].map(([t,c,d],k)=>`<article class="vt" style="--c:${VC[c]};animation-delay:${Math.min(k,8)*.03}s"><h3><span>${hl(t)}</span><small>${c}</small></h3><p>${d}</p></article>`).join('')}</div></div>`).join('')
+      :'<p class="v-empty">No hay términos que coincidan con la búsqueda.</p>';
+    $('#vList').scrollTop=0;
+  }
+  renderVoc();
+  let vFrom=null;
+  function openVocab(){ if(slides[cur].id!=='vocab'){vFrom=slides[cur].id; goId('vocab')} }
+  $('#bVocab').onclick=openVocab;
+  $('#vBack').onclick=()=>{ if(vFrom) goId(vFrom) };
+
+
+  /* Exportación de datos para la versión PDF */
+  window.__COURSE=()=>({SECTIONS,MOMENTS,RIGHTS,DEB,PRO,RQ,ROUTE,SEV,PRIN,QS,STY,KOLB,HITOS,AREAS,CASES,RES,MR,APER,SYM:SYM.map(x=>({n:x.n,tag:x.tag,d:x.d})),PV,VOC,GQ,NOTES,
+    photos:photos.map(p=>p.src)});
+
   function onEnter(sl){
     if(sl.id==='menu') renderMenu();
+    if(sl.id==='vocab'){ $('#vBack').hidden=!vFrom||vFrom==='vocab'; } else { vFrom=null; }
+    $('#bVocab').classList.toggle('active',sl.id==='vocab');
     if(sl.id==='sec-12') renderRecap();
     if(sl.id==='sec-12b') setTimeout(party,700);
     players.forEach(x=>{ if(x.sec!==sl && !x.v.paused) x.v.pause() });
+    if(sl.id!=='sec-g') clearInterval(tInt);
     if(sl.dataset.sec!==undefined) markSeen(+sl.dataset.sec);
   }
 
@@ -2527,6 +2982,8 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
         <kbd>Inicio</kbd><span>Volver a la portada</span>
         <kbd>F</kbd><span>Pantalla completa</span>
         <kbd>N</kbd><span>Abrir / cerrar este guion</span>
+        <kbd>M</kbd><span>Menú del curso</span>
+        <kbd>V</kbd><span>Vocabulario</span>
         <kbd>G</kbd><span>Galería de programas</span>
         <kbd>Esc</kbd><span>Cerrar ventanas</span>
       </div>`,
@@ -2693,6 +3150,7 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
       <ul><li>Revise la <b>guía de aprendizaje</b>: el curso sigue sus cuatro momentos (reflexión inicial, contextualización, apropiación y transferencia).</li>
       <li>Tenga a mano el <b>plan concertado</b> y las <b>listas de chequeo</b> de desempeño y producto para registrar las evidencias.</li>
       <li>Si no habrá internet en el ambiente, descargue los documentos con anticipación.</li></ul>
+      <p>El botón <b>Versión PDF del curso</b> abre el documento compilado (34 páginas, con códigos QR para videos y documentos). También está en la portada y en la barra inferior.</p>
       <p>Esta sección no cuenta en el avance de secciones vistas del grupo.</p>`,
     'Taller Actividad 1': `
       <span class="time"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Actividad 1 de la guía · TDA: la pregunta</span>
@@ -2720,6 +3178,23 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
       <p class="say">“Bienvenidos a la familia SENA. Desde hoy, este también es su lugar. Su proyecto de vida es el centro de todo lo que hacemos. ¡Muchos éxitos en su formación!”</p>
       <ul><li>Al entrar a la pantalla se lanza una celebración; el botón <b>¡Celebremos!</b> la repite.</li>
       <li>Es un buen momento para una foto del grupo.</li></ul>`,
+    'Reto final': `
+      <span class="time"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Repaso gamificado · 15 a 25 min</span>
+      <h4>Configuración</h4>
+      <ul><li><b>Individual:</b> un aprendiz responde todas las preguntas; al final recibe puntaje y estrellas. Útil para repasar uno por uno o como reto voluntario.</li>
+      <li><b>En equipos:</b> de 2 a 6 equipos que responden por turnos. Puede renombrarlos.</li>
+      <li>Elija 8, 12 o 16 preguntas y el tiempo por pregunta (20 s, 30 s o sin tiempo).</li></ul>
+      <h4>Durante el juego</h4>
+      <ul><li>Las preguntas salen al azar de todos los temas del curso.</li>
+      <li>Toque la opción que diga el equipo (o use las teclas <b>A</b> a <b>D</b>).</li>
+      <li>Si el equipo falla, elija qué equipo roba la pregunta o pulse <b>Nadie</b>.</li>
+      <li>El botón <b>Nuevo juego</b> reinicia la configuración.</li></ul>`,
+    'Vocabulario': `
+      <h4>Uso</h4>
+      <ul><li>Se abre desde el menú o desde cualquier pantalla con el botón del libro de la barra (tecla <b>V</b>). El botón <b>Volver</b> regresa a la pantalla donde estaba.</li>
+      <li>Toque una letra para ir a sus términos, escriba en el buscador o filtre por tema.</li></ul>
+      <h4>Sugerencia</h4>
+      <p>Cuando surja una palabra nueva en la sesión, búsquela con el grupo en el vocabulario.</p>`,
     'Menú del curso': `
       <h4>Cómo usar el menú</h4>
       <ul><li>Toque una tarjeta para entrar a la sección.</li>
@@ -2773,6 +3248,7 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
     const k=e.key.toLowerCase();
     if(slides[cur].id==='sec-1b' && ['a','b','c','1','2','3'].includes(k)){pick('abc123'.indexOf(k)%3);return}
     if(slides[cur].id==='sec-6b' && ['1','2','3','4'].includes(k)){answerLib(+k-1);return}
+    if(slides[cur].id==='sec-g' && !$('#gPlay').hidden && ['a','b','c','d'].includes(k)){const b=$('#gOpts').children['abcd'.indexOf(k)]; if(b&&!b.disabled) b.click(); return}
     if(slides[cur].id==='sec-9b' && (k==='m'||k==='r')){answerMR(k==='r');return}
     if(slides[cur].id==='sec-2d' && ['a','b','c','1','2','3'].includes(k)){answerRQ('abc123'.indexOf(k)%3);return}
     if(k===' '&&slides[cur].id==='sec-4b'){e.preventDefault();$('#spin').click();return}
@@ -2781,6 +3257,7 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
     else if(['arrowleft','pageup'].includes(k)){e.preventDefault();go(cur-1)}
     else if(k==='home')go(0);
     else if(k==='m')goId('menu');
+    else if(k==='v')openVocab();
     else if(k==='f')toggleFull();
     else if(k==='n')toggleNotes();
     else if(k==='g'&&cur===0)openLb(bgI);

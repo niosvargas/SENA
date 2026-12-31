@@ -617,6 +617,11 @@ mark{background:linear-gradient(transparent 55%,rgba(250,212,8,.55) 55%);color:v
 #sec-9c .route-d h3{font-size:clamp(22px,2.6vmin + 8px,36px)}
 #sec-9c .route-d p{font-size:clamp(16px,1.8vmin + 7px,26px)}
 #sec-9c .r-foot{margin-top:auto;padding-top:2vh}
+#sec-9c .r-foot>.btn-pdf + .btn-ghost{margin-right:auto}
+.ape-new{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:2vh}
+.ape-new-k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--navy);background:var(--yellow);padding:6px 10px;border-radius:999px}
+.ape-new span:not(.ape-new-k){font-size:13.5px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:var(--ink-soft)}
+.ape-new b{color:#fff}
 
 /* --- Taller del reglamento --- */
 .tw{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:3vh}
@@ -956,7 +961,7 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
       <div class="gallery" id="gallery"></div>
     </div>
 
-    <div class="ver-box"><a class="ver-pdf" href="https://drive.google.com/file/d/1ysmpdCIYoj9sCaha64KsId7hdeMnjAA8/view?usp=sharing" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h1.5a1.5 1.5 0 0 1 0 3H8v-5M14 13v4M14 13h2M14 15h1.5"/></svg>Versión PDF</a><span class="ver">Versión 1.0</span></div>
+    <div class="ver-box"><a class="ver-pdf" href="https://drive.google.com/file/d/1jchNYWdnfm15W7wsWhvHLSUj_Xq15KGa/view?usp=sharing" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h1.5a1.5 1.5 0 0 1 0 3H8v-5M14 13v4M14 13h2M14 15h1.5"/></svg>Versión PDF</a><span class="ver">Versión 1.0</span></div>
     <div class="flag-strip"><i></i><i></i><i></i></div>
   </section>
 
@@ -1036,8 +1041,8 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
           <h3>Curso en PDF</h3>
           <p>Versión compilada del curso, con respuestas, guion del instructor y códigos QR.</p>
           <div class="rbtns">
-            <a class="rb main" href="https://drive.google.com/file/d/1ysmpdCIYoj9sCaha64KsId7hdeMnjAA8/view?usp=sharing" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Abrir</a>
-            <a class="rb" href="https://drive.google.com/uc?export=download&amp;id=1ysmpdCIYoj9sCaha64KsId7hdeMnjAA8" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Descargar</a>
+            <a class="rb main" href="https://drive.google.com/file/d/1jchNYWdnfm15W7wsWhvHLSUj_Xq15KGa/view?usp=sharing" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Abrir</a>
+            <a class="rb" href="https://drive.google.com/uc?export=download&amp;id=1jchNYWdnfm15W7wsWhvHLSUj_Xq15KGa" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Descargar</a>
           </div>
         </div>
       </div>
@@ -1826,8 +1831,10 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
       <p class="q-intro">Con la APE, el camino hacia tu primer empleo o tu contrato de aprendizaje tiene cuatro pasos. <b>Toca cada uno.</b></p>
       <div class="route ape-route" id="apeRoute"></div>
       <div class="route-d" id="apeD"></div>
+      <div class="ape-new"><span class="ape-new-k">Nuevo portal</span><span><b>MARIAPE</b> · chat virtual</span><span><b>Vacantes</b> en Colombia y en otros países</span><span><b>Oficinas móviles</b> en municipios de difícil acceso</span><span><b>RAV</b> · Ruta de Atención a Víctimas</span></div>
       <div class="r-foot">
         <a class="btn-pdf" href="https://ape.sena.edu.co" target="_blank" rel="noopener" style="margin:0"><span class="pi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><span><b>ape.sena.edu.co</b><small>Gratuito y sin intermediarios</small></span></a>
+        <a class="btn-ghost" href="https://personaape.sena.edu.co/" target="_blank" rel="noopener" style="text-decoration:none;color:#fff">Crear mi cuenta · Personas</a>
         <button class="btn-start sm" data-go="menu">Volver al menú<span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span></button>
       </div>
     </div>
@@ -1982,7 +1989,7 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
   <span class="count" id="count">1 / 2</span>
   <button id="bNext" data-tip="Siguiente (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
   <span class="sep"></span>
-  <a id="bPdf" href="https://drive.google.com/file/d/1ysmpdCIYoj9sCaha64KsId7hdeMnjAA8/view?usp=sharing" target="_blank" rel="noopener" data-tip="Versión PDF del curso" style="width:42px;height:42px;border-radius:11px;display:grid;place-items:center;color:inherit;position:relative"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h1.5a1.5 1.5 0 0 1 0 3H8v-5M14 13v4M14 13h2M14 15h1.5"/></svg></a>
+  <a id="bPdf" href="https://drive.google.com/file/d/1jchNYWdnfm15W7wsWhvHLSUj_Xq15KGa/view?usp=sharing" target="_blank" rel="noopener" data-tip="Versión PDF del curso" style="width:42px;height:42px;border-radius:11px;display:grid;place-items:center;color:inherit;position:relative"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h1.5a1.5 1.5 0 0 1 0 3H8v-5M14 13v4M14 13h2M14 15h1.5"/></svg></a>
   <button id="bVocab" data-tip="Vocabulario (V)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5"/><path d="M8 11l2.5-5L13 11M8.8 9.5h3.4"/></svg></button>
   <button id="bNotes" data-tip="Guion del instructor (N)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></button>
   <button id="bFull" data-tip="Pantalla completa (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -2639,8 +2646,9 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
     {q:'Registrar tu hoja de vida en la APE tiene un costo.',r:false,e:'Es un servicio público y gratuito, sin intermediarios. Nadie debe cobrarte por registrarte, postularte o recibir orientación.'},
     {q:'La APE ofrece orientación ocupacional: cómo hacer tu hoja de vida y prepararte para una entrevista.',r:true,e:'Además de las vacantes, la APE brinda orientación ocupacional individual y grupal para fortalecer tu perfil.'},
     {q:'Si no tienes experiencia laboral, la APE no tiene nada para ti.',r:false,e:'Hay vacantes dirigidas a personas sin experiencia, además de ofertas para profesionales y para personas con discapacidad.'},
-    {q:'La APE organiza ferias de empleo donde las empresas hacen procesos de selección en vivo.',r:true,e:'Las ferias y microferias de empleo conectan directamente a las personas con las empresas.'},
+    {q:'La APE organiza ferias de empleo donde las empresas hacen procesos de selección en vivo.',r:true,e:'Las ferias y microferias de empleo, presenciales y virtuales, conectan directamente a las personas con las empresas, también en municipios pequeños.'},
     {q:'Para conseguir trabajo por la APE necesitas una "palanca" o un intermediario.',r:false,e:'La APE conecta a las personas con empresas formales, sin intermediarios y con transparencia.'},
+    {q:'Por medio de la APE también puedes encontrar oportunidades de trabajo en otros países.',r:true,e:'El portal ofrece vacantes y convocatorias en el exterior, en países aliados, con acompañamiento legal y seguimiento (Agencia transnacional).'},
     {q:'Mantener tus datos actualizados en la Agencia Pública de Empleo es uno de tus deberes como aprendiz SENA.',r:true,e:'El Reglamento del aprendiz pide registrar y mantener actualizados tus datos en los aplicativos del SENA, incluida la Agencia Pública de Empleo (Art. 8, num. 4).'}
   ];
   let mi=0; const mAns=Array(MR.length).fill(null);
@@ -2667,10 +2675,10 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
 
   /* --- Ruta al empleo --- */
   const APER=[
-    ['Regístrate','#FAD408','Ingresa a ape.sena.edu.co, crea tu cuenta como persona y activa tu registro. Es gratis.'],
-    ['Completa tu hoja de vida','#ffb000','Agrega tu formación, experiencia, competencias y datos de contacto. Mantenla siempre actualizada: también es un deber como aprendiz.'],
-    ['Recibe orientación','#0F5BE6','Participa en los talleres y asesorías de orientación ocupacional: hoja de vida, entrevista y búsqueda de empleo.'],
-    ['Postúlate','#FA012A','Busca vacantes según tu perfil y ciudad, postúlate y participa en las ferias de empleo. ¡También puede ser tu puerta al contrato de aprendizaje!']
+    ['Crea tu cuenta','#FAD408','En ape.sena.edu.co entra a <b>Personas</b> y elige <b>“Regístrate aquí”</b>. Escribe tu tipo y número de documento tal como aparecen en tu documento y tu correo electrónico. La asistente <b>María</b> te acompaña en el registro. Es gratis.'],
+    ['Completa tu hoja de vida','#ffb000','Con tu cuenta activa, agrega tu formación, experiencia, competencias y datos de contacto. Mantenla siempre actualizada: también es un deber como aprendiz (Art. 8, num. 4 del Reglamento).'],
+    ['Recibe orientación','#0F5BE6','La orientación ocupacional te ayuda a identificar tus competencias e intereses y a trazar tu ruta laboral o formativa. Si tienes dudas, consulta a <b>MARIAPE</b>, el chat virtual del portal.'],
+    ['Postúlate','#FA012A','Busca vacantes en Colombia o en otros países, postúlate y participa en ferias y microferias de empleo, presenciales o virtuales, y en convocatorias nacionales. ¡También puede ser tu puerta al contrato de aprendizaje!']
   ];
   $('#apeRoute').innerHTML=APER.map(([t,c],i)=>`<button class="stp" style="--c:${c}" data-i="${i}"><span class="dot">${i+1}</span><b>${t}</b></button>`).join('');
   function showApe(i){
@@ -2870,9 +2878,11 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
   const VC={'Institución':'#FAD408','Reglamento':'#FA012A','Aprendizaje':'#0F5BE6','Servicios':'#22c55e','Formación':'#012555'};
   const VOC=[
     ['Acomodador','Aprendizaje','Estilo de aprendizaje del modelo de Kolb: aprende haciendo, le gustan los retos y la experiencia práctica.'],
-    ['Agencia Pública de Empleo (APE)','Servicios','Servicio público y gratuito del SENA que conecta a las personas con empresas: registro de hoja de vida, vacantes, orientación ocupacional y ferias de empleo. <em>ape.sena.edu.co</em>'],
+    ['Agencia Pública de Empleo (APE)','Servicios','Servicio público y gratuito del SENA que conecta a las personas con empresas: intermediación laboral, vacantes en Colombia y en el exterior, orientación ocupacional, ferias de empleo y oficinas móviles. <em>ape.sena.edu.co</em>'],
     ['Ajustes razonables','Reglamento','Adaptaciones que puede solicitar un aprendiz con discapacidad o de un grupo de especial protección para desarrollar su formación en igualdad de condiciones. <em>Art. 5</em>'],
     ['Aprendiz','Formación','Persona matriculada en un programa de formación del SENA. Es el centro de la misión institucional y corresponsable de su propio proceso de aprendizaje.'],
+    ['MARIAPE','Servicios','Chat virtual del portal de la Agencia Pública de Empleo que orienta a las personas en el uso de sus servicios. <em>ape.sena.edu.co</em>'],
+    ['Oficinas móviles','Servicios','Servicio de la Agencia Pública de Empleo que lleva sus servicios a municipios de difícil acceso.'],
     ['Asimilador','Aprendizaje','Estilo de Kolb: organiza la información en ideas y modelos claros y lógicos.'],
     ['Auditivo','Aprendizaje','Estilo de aprendizaje de quien aprende mejor escuchando, conversando y explicando en voz alta.'],
     ['Biblioteca digital','Servicios','Recursos de información del SENA disponibles en línea: catálogos y bases de datos electrónicas. <em>biblioteca.sena.edu.co</em>'],
@@ -3156,7 +3166,8 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
     'Tu ruta al empleo': `
       <h4>Dinámica</h4>
       <ul><li>Recorra los 4 pasos tocándolos en orden.</li>
-      <li>Si hay internet y tiempo, abra ape.sena.edu.co y muestre el registro en vivo.</li></ul>
+      <li>Si hay internet y tiempo, abra ape.sena.edu.co → <b>Personas</b> → <b>“Regístrate aquí”</b> y muestre el registro en vivo (el botón <b>Crear mi cuenta</b> lleva directo).</li>
+      <li>Mencione las novedades del portal renovado: chat virtual MARIAPE, vacantes en el exterior y oficinas móviles.</li></ul>
       <h4>Cierre</h4>
       <p class="say">“La APE puede ser su puerta al contrato de aprendizaje y a su primer empleo. Registren su hoja de vida y manténganla actualizada.”</p>`,
     'Test de Kolb': `
@@ -3171,7 +3182,7 @@ canvas#confetti{position:fixed;inset:0;z-index:80;pointer-events:none}
       <ul><li>Revise la <b>guía de aprendizaje</b>: el curso sigue sus cuatro momentos (reflexión inicial, contextualización, apropiación y transferencia).</li>
       <li>Tenga a mano el <b>plan concertado</b> y las <b>listas de chequeo</b> de desempeño y producto para registrar las evidencias.</li>
       <li>Si no habrá internet en el ambiente, descargue los documentos con anticipación.</li></ul>
-      <p>La tarjeta <b>Curso en PDF</b> abre o descarga la versión compilada (34 páginas, con códigos QR para videos y documentos). También está en la portada y en la barra inferior.</p>
+      <p>La tarjeta <b>Curso en PDF</b> abre o descarga la versión compilada (con códigos QR para videos y documentos). También está en la portada y en la barra inferior.</p>
       <p>Esta sección no cuenta en el avance de secciones vistas del grupo.</p>`,
     'Taller Actividad 1': `
       <span class="time"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Actividad 1 de la guía · TDA: la pregunta</span>
